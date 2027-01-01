@@ -5,9 +5,11 @@ GATEWAY_URL = 'http://127.0.0.1:8001/gateway/process-payment/'
 
 
 def call_payment_gateway(amount, scenario):
-
+    
+    # max retry attempts
     max_retries = 3
-
+    
+    # retry mechanism
     for attempt in range(1, max_retries + 1):
 
         try:
